@@ -1,1217 +1,164 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shantel · Gachiakuta</title>
-
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230a0a0a'/%3E%3Ctext x='50%25' y='72%25' font-size='64' text-anchor='middle' fill='%238b0000'%3E✦%3C/text%3E%3C/svg%3E" />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Permanent+Marker&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    :root {
-      --bg-dark: #0a0a0a;
-      --bg-card: #14100e;
-      --text-primary: #e8e0d8;
-      --text-secondary: #b8a898;
-      --text-muted: #6a5a50;
-      --blood: #8b0000;
-      --blood-light: #b31b1b;
-      --blood-glow: rgba(139, 0, 0, 0.35);
-      --glass: rgba(20, 16, 14, 0.88);
-      --glass-border: rgba(232, 224, 216, 0.06);
-    }
-
-    body {
-      font-family: 'Quicksand', system-ui, sans-serif;
-      background: var(--bg-dark);
-      color: var(--text-primary);
-      line-height: 1.7;
-      overflow-x: hidden;
-      min-height: 100vh;
-    }
-
-    /* ===== FONTES ===== */
-    h1, h2, h3, .logo, .graffiti {
-      font-family: 'Fredoka One', cursive;
-      letter-spacing: 1px;
-    }
-
-    .marker-font {
-      font-family: 'Permanent Marker', cursive;
-    }
-
-    /* ===== FUNDO ===== */
-    .bg-scene {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-      background: var(--bg-dark);
-    }
-
-    .bg-scene::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image:
-        radial-gradient(circle at 20% 30%, rgba(139, 0, 0, 0.04) 0%, transparent 50%),
-        radial-gradient(circle at 80% 70%, rgba(139, 0, 0, 0.03) 0%, transparent 40%);
-    }
-
-    .wall-texture {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.06;
-      background-image:
-        repeating-linear-gradient(
-          45deg,
-          transparent,
-          transparent 2px,
-          rgba(255, 255, 255, 0.02) 2px,
-          rgba(255, 255, 255, 0.02) 4px
-        ),
-        repeating-linear-gradient(
-          -45deg,
-          transparent,
-          transparent 3px,
-          rgba(255, 255, 255, 0.01) 3px,
-          rgba(255, 255, 255, 0.01) 6px
-        );
-    }
-
-    .splatter {
-      position: fixed;
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.08;
-      background: var(--blood);
-    }
-
-    .splatter-1 {
-      width: 300px;
-      height: 300px;
-      top: -100px;
-      right: -80px;
-      filter: blur(40px);
-      opacity: 0.06;
-    }
-
-    .splatter-2 {
-      width: 200px;
-      height: 200px;
-      bottom: 50px;
-      left: -60px;
-      filter: blur(50px);
-      opacity: 0.04;
-    }
-
-    .splatter-3 {
-      width: 120px;
-      height: 120px;
-      top: 40%;
-      right: 10%;
-      filter: blur(30px);
-      opacity: 0.05;
-    }
-
-    .chain {
-      position: fixed;
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.08;
-    }
-
-    .chain-1 {
-      top: 0;
-      right: 30px;
-      width: 3px;
-      height: 100vh;
-      background: repeating-linear-gradient(
-        to bottom,
-        var(--text-muted) 0px,
-        var(--text-muted) 10px,
-        transparent 10px,
-        transparent 20px
-      );
-    }
-
-    .chain-2 {
-      bottom: 0;
-      left: 50px;
-      width: 30%;
-      height: 3px;
-      background: repeating-linear-gradient(
-        to right,
-        var(--text-muted) 0px,
-        var(--text-muted) 10px,
-        transparent 10px,
-        transparent 20px
-      );
-    }
-
-    .container {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 24px;
-      position: relative;
-      z-index: 1;
-    }
-
-    /* ===== NAVBAR ===== */
-    .navbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      padding: 22px 0;
-      border-bottom: 2px solid rgba(139, 0, 0, 0.15);
-    }
-
-    .logo {
-      font-size: 36px;
-      font-weight: 400;
-      color: var(--text-primary);
-      text-shadow: 0 0 30px var(--blood-glow);
-      font-family: 'Fredoka One', cursive;
-      letter-spacing: 2px;
-    }
-
-    .logo span {
-      color: var(--blood);
-    }
-
-    .logo-sub {
-      font-family: 'Quicksand', sans-serif;
-      font-size: 10px;
-      color: var(--text-muted);
-      letter-spacing: 6px;
-      display: block;
-      font-weight: 400;
-      text-transform: uppercase;
-    }
-
-    .navbar ul {
-      display: flex;
-      gap: 24px;
-      list-style: none;
-      flex-wrap: wrap;
-    }
-
-    .navbar ul a {
-      color: var(--text-secondary);
-      text-decoration: none;
-      font-size: 12px;
-      font-weight: 600;
-      transition: color 0.3s, text-shadow 0.3s;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      font-family: 'Fredoka One', cursive;
-    }
-
-    .navbar ul a:hover {
-      color: var(--blood-light);
-      text-shadow: 0 0 20px var(--blood-glow);
-    }
-
-    /* ===== STATUS DISCORD ===== */
-    .hero-avatar-wrap {
-      position: relative;
-      display: inline-block;
-    }
-
-    .status-dot {
-      position: absolute;
-      bottom: 8px;
-      right: 8px;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      border: 3px solid var(--bg-dark);
-      background: var(--text-muted);
-      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
-      transition: background 0.3s;
-    }
-
-    .discord-live-card {
-      margin-top: 16px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--glass);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--glass-border);
-      border-radius: 40px;
-      padding: 8px 18px 8px 8px;
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
-      width: fit-content;
-    }
-
-    .discord-live-avatar {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      object-fit: cover;
-      background: var(--bg-card);
-    }
-
-    .discord-live-info {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.25;
-    }
-
-    .discord-live-name {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .discord-live-status {
-      font-size: 11px;
-      color: var(--text-secondary);
-    }
-
-    /* ===== SEÇÕES ===== */
-    section {
-      padding: 56px 0;
-    }
-
-    .section-title {
-      font-size: 32px;
-      font-weight: 400;
-      font-family: 'Fredoka One', cursive;
-      color: var(--text-primary);
-      margin-bottom: 30px;
-      position: relative;
-      letter-spacing: 2px;
-    }
-
-    .section-title::after {
-      content: '';
-      position: absolute;
-      bottom: -8px;
-      left: 0;
-      width: 80px;
-      height: 3px;
-      background: var(--blood);
-      border-radius: 2px;
-      box-shadow: 0 0 20px var(--blood-glow);
-    }
-
-    .section-title-center {
-      text-align: center;
-    }
-
-    .section-title-center::after {
-      left: 50%;
-      transform: translateX(-50%);
-    }
-
-    /* ===== HOME / HERO ===== */
-    .hero-wrapper {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 48px;
-      align-items: center;
-      padding: 30px 0;
-    }
-
-    .hero-image {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .hero-avatar {
-      width: 200px;
-      height: 200px;
-      border-radius: 50%;
-      border: 3px solid var(--blood);
-      box-shadow: 0 0 40px var(--blood-glow), 0 0 80px rgba(139, 0, 0, 0.05);
-      object-fit: cover;
-      background: var(--bg-card);
-      filter: contrast(1.1) saturate(0.9);
-    }
-
-    .hero h1 {
-      font-size: 56px;
-      font-weight: 400;
-      font-family: 'Fredoka One', cursive;
-      color: var(--text-primary);
-      letter-spacing: 2px;
-      text-shadow: 0 0 40px var(--blood-glow);
-    }
-
-    .hero h1 span {
-      color: var(--blood);
-    }
-
-    .hero .subtitle {
-      font-size: 14px;
-      color: var(--text-secondary);
-      font-weight: 600;
-      margin: 6px 0 14px;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      font-family: 'Permanent Marker', cursive;
-    }
-
-    .hero .subtitle span {
-      color: var(--blood-light);
-    }
-
-    .hero p {
-      color: var(--text-secondary);
-      max-width: 480px;
-      font-size: 15px;
-    }
-
-    .btn {
-      display: inline-block;
-      background: var(--blood);
-      color: #fff;
-      padding: 14px 40px;
-      border-radius: 0;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 13px;
-      margin-top: 22px;
-      transition: transform 0.2s, box-shadow 0.3s, background 0.3s;
-      box-shadow: 0 6px 24px var(--blood-glow);
-      font-family: 'Fredoka One', cursive;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      border: 1px solid rgba(255, 255, 255, 0.05);
-    }
-
-    .btn:hover {
-      transform: translateY(-2px) scale(1.02);
-      background: var(--blood-light);
-      box-shadow: 0 10px 40px var(--blood-glow);
-    }
-
-    .btn-outline {
-      background: transparent;
-      border: 2px solid var(--blood);
-      box-shadow: none;
-      color: var(--text-primary);
-    }
-
-    .btn-outline:hover {
-      background: var(--blood);
-      color: #fff;
-    }
-
-    /* ===== PROJETOS ===== */
-    .project-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 24px;
-    }
-
-    .project-card {
-      background: var(--bg-card);
-      border-radius: 0;
-      overflow: hidden;
-      border: 1px solid var(--glass-border);
-      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
-      position: relative;
-    }
-
-    .project-card:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 12px 40px var(--blood-glow);
-      border-color: rgba(139, 0, 0, 0.3);
-    }
-
-    .project-card .card-image {
-      width: 100%;
-      height: 200px;
-      object-fit: cover;
-      background: var(--bg-card);
-      display: block;
-      filter: contrast(1.1);
-    }
-
-    .project-card .card-badge {
-      position: absolute;
-      top: 16px;
-      left: 16px;
-      background: var(--blood);
-      padding: 4px 16px;
-      border-radius: 0;
-      font-size: 11px;
-      font-weight: 700;
-      color: #fff;
-      font-family: 'Fredoka One', cursive;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-
-    .project-card .card-rating {
-      position: absolute;
-      top: 16px;
-      right: 16px;
-      background: rgba(0, 0, 0, 0.8);
-      backdrop-filter: blur(10px);
-      padding: 4px 14px;
-      border-radius: 0;
-      font-size: 14px;
-      font-weight: 700;
-      color: #fbbf24;
-      font-family: 'Fredoka One', cursive;
-    }
-
-    .project-card .card-info {
-      padding: 20px 22px 24px;
-    }
-
-    .project-card .card-info h3 {
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--text-primary);
-      font-family: 'Fredoka One', cursive;
-    }
-
-    .project-card .card-info .card-tag {
-      font-size: 11px;
-      color: var(--blood-light);
-      font-weight: 700;
-      font-family: 'Permanent Marker', cursive;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-
-    .project-card .card-info p {
-      font-size: 14px;
-      color: var(--text-secondary);
-      margin-top: 6px;
-    }
-
-    /* ===== PERFIL ===== */
-    .profile-wrapper {
-      background: var(--glass);
-      backdrop-filter: blur(18px);
-      border: 1px solid var(--glass-border);
-      border-radius: 0;
-      padding: 40px 44px;
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
-      display: grid;
-      grid-template-columns: 1fr 2fr;
-      gap: 40px;
-      align-items: start;
-      border-left: 4px solid var(--blood);
-    }
-
-    .profile-avatar-section {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-    }
-
-    .profile-avatar {
-      width: 180px;
-      height: 180px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid var(--blood);
-      box-shadow: 0 0 40px var(--blood-glow);
-      background: var(--bg-card);
-      filter: contrast(1.1);
-    }
-
-    .profile-name {
-      font-size: 32px;
-      font-weight: 400;
-      font-family: 'Fredoka One', cursive;
-      margin-top: 16px;
-      color: var(--text-primary);
-      letter-spacing: 2px;
-    }
-
-    .profile-name span {
-      color: var(--blood);
-    }
-
-    .profile-handle {
-      font-size: 12px;
-      color: var(--text-muted);
-      font-family: 'Permanent Marker', cursive;
-      letter-spacing: 2px;
-    }
-
-    .profile-status-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 16px;
-      width: 100%;
-    }
-
-    .profile-status-item {
-      background: var(--bg-card);
-      border-radius: 0;
-      padding: 10px 6px;
-      text-align: center;
-      border: 1px solid var(--glass-border);
-      transition: border-color 0.3s, box-shadow 0.3s;
-      cursor: default;
-    }
-
-    .profile-status-item:hover {
-      border-color: var(--blood);
-      box-shadow: 0 0 20px var(--blood-glow);
-    }
-
-    .profile-status-item .emoji {
-      font-size: 22px;
-      display: block;
-    }
-
-    .profile-status-item .label {
-      font-size: 9px;
-      color: var(--text-muted);
-      font-family: 'Permanent Marker', cursive;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-
-    .profile-bio h3 {
-      font-size: 18px;
-      font-weight: 400;
-      font-family: 'Fredoka One', cursive;
-      color: var(--text-primary);
-      letter-spacing: 2px;
-      margin-bottom: 12px;
-    }
-
-    .profile-bio h3 span {
-      color: var(--blood);
-    }
-
-    .profile-bio p {
-      color: var(--text-secondary);
-      font-size: 15px;
-      margin-bottom: 16px;
-    }
-
-    .profile-bio .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .profile-bio .tag {
-      background: rgba(139, 0, 0, 0.1);
-      border: 1px solid rgba(139, 0, 0, 0.2);
-      padding: 6px 16px;
-      border-radius: 0;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      font-family: 'Permanent Marker', cursive;
-      letter-spacing: 0.5px;
-    }
-
-    .profile-bio .tag:hover {
-      border-color: var(--blood);
-      color: var(--text-primary);
-    }
-
-    .profile-actions {
-      display: flex;
-      gap: 12px;
-      margin-top: 20px;
-      flex-wrap: wrap;
-    }
-
-    .profile-actions .btn-small {
-      padding: 10px 28px;
-      border-radius: 0;
-      font-size: 11px;
-      font-weight: 700;
-      font-family: 'Fredoka One', cursive;
-      letter-spacing: 1px;
-      text-decoration: none;
-      transition: all 0.3s;
-      border: 1px solid var(--glass-border);
-      color: var(--text-secondary);
-      background: transparent;
-      text-transform: uppercase;
-    }
-
-    .profile-actions .btn-small:hover {
-      border-color: var(--blood);
-      color: var(--text-primary);
-      box-shadow: 0 0 20px var(--blood-glow);
-    }
-
-    .profile-actions .btn-small.primary {
-      background: var(--blood);
-      color: #fff;
-      border: none;
-    }
-
-    .profile-actions .btn-small.primary:hover {
-      box-shadow: 0 6px 24px var(--blood-glow);
-      transform: translateY(-2px);
-      background: var(--blood-light);
-    }
-
-    /* ===== EXPERIÊNCIA ===== */
-    .exp-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
-    }
-
-    .exp-card {
-      background: var(--glass);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--glass-border);
-      border-radius: 0;
-      padding: 24px;
-      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-      border-left: 3px solid var(--blood);
-    }
-
-    .exp-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 34px var(--blood-glow);
-      border-color: rgba(139, 0, 0, 0.3);
-    }
-
-    .exp-card h3 {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--text-primary);
-      font-family: 'Fredoka One', cursive;
-    }
-
-    .exp-card .exp-tag {
-      font-size: 11px;
-      color: var(--blood-light);
-      font-weight: 700;
-      font-family: 'Permanent Marker', cursive;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-
-    .exp-card p {
-      font-size: 14px;
-      color: var(--text-secondary);
-      margin-top: 6px;
-    }
-
-    /* ===== SKILLS ===== */
-    .skill-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 18px;
-    }
-
-    .skill-card {
-      background: var(--glass);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--glass-border);
-      border-radius: 0;
-      padding: 24px 20px;
-      text-align: center;
-      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-    }
-
-    .skill-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--blood);
-      box-shadow: 0 8px 30px var(--blood-glow);
-    }
-
-    .skill-card .icon {
-      font-size: 34px;
-      display: block;
-      margin-bottom: 10px;
-    }
-
-    .skill-card h3 {
-      font-family: 'Fredoka One', cursive;
-      font-size: 16px;
-      font-weight: 400;
-      color: var(--blood-light);
-      letter-spacing: 1px;
-    }
-
-    .skill-card p {
-      color: var(--text-secondary);
-      font-size: 12px;
-      margin-top: 4px;
-    }
-
-    /* ===== CONTATO ===== */
-    .contact-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      justify-content: center;
-    }
-
-    .contact-links a {
-      background: var(--glass);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--glass-border);
-      padding: 13px 34px;
-      border-radius: 0;
-      color: var(--text-primary);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 13px;
-      font-family: 'Fredoka One', cursive;
-      letter-spacing: 1px;
-      transition: all 0.3s;
-      text-transform: uppercase;
-    }
-
-    .contact-links a:hover {
-      box-shadow: 0 8px 24px var(--blood-glow);
-      transform: translateY(-2px);
-      border-color: var(--blood);
-      color: var(--blood-light);
-    }
-
-    .footer {
-      text-align: center;
-      padding: 30px 0 24px;
-      color: var(--text-muted);
-      font-size: 12px;
-      border-top: 1px solid rgba(255, 255, 255, 0.04);
-      font-family: 'Permanent Marker', cursive;
-      letter-spacing: 2px;
-    }
-
-    /* ===== RESPONSIVO ===== */
-    @media (max-width: 768px) {
-      .hero-wrapper {
-        grid-template-columns: 1fr;
-        text-align: center;
-      }
-
-      .hero-wrapper .hero-image {
-        display: flex;
-        justify-content: center;
-      }
-
-      .hero p {
-        max-width: 100%;
-      }
-
-      .hero h1 {
-        font-size: 38px;
-      }
-
-      .profile-wrapper {
-        grid-template-columns: 1fr;
-        padding: 28px;
-        text-align: center;
-      }
-
-      .profile-status-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
-
-      .profile-actions {
-        justify-content: center;
-      }
-
-      .profile-bio .tags {
-        justify-content: center;
-      }
-
-      .navbar {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      .navbar ul {
-        gap: 14px;
-        margin-top: 10px;
-      }
-
-      .section-title {
-        font-size: 24px;
-      }
-
-      .project-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .profile-avatar {
-        width: 140px;
-        height: 140px;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .hero-avatar {
-        width: 150px;
-        height: 150px;
-      }
-
-      .container {
-        padding: 0 16px;
-      }
-
-      .profile-wrapper {
-        padding: 20px;
-      }
-
-      .profile-status-grid {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 6px;
-      }
-
-      .profile-status-item .emoji {
-        font-size: 18px;
-      }
-
-      .logo {
-        font-size: 28px;
-      }
-    }
-  </style>
-  <link rel="stylesheet" href="jardim.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shantel · jardim</title>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Caveat:wght@700&family=Fredoka+One&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Quicksand,sans-serif;color:#2b3a2a;background:#cfe3c4;overflow-x:hidden;padding:24px 12px 110px}
+h1,h2,h3{font-family:'Bagel Fat One',cursive;font-weight:400;line-height:1.1}
+img{display:block;width:100%;object-fit:cover}
+.folha{max-width:780px;margin:auto;background:#fffdf6;border-radius:32px;position:relative;z-index:1;box-shadow:0 20px 50px #2f5d3a40}
+header{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:22px 28px}
+a{color:inherit;text-decoration:none}
+.pill,.btn{border:3px solid #2f5d3a;border-radius:40px;padding:6px 16px;font-weight:700;background:#fff;display:inline-block;transition:.25s}
+a.pill:hover{background:#f7b7d8;transform:translateY(-4px) rotate(-4deg)}
+section{padding:44px 28px;border-top:2px solid #2f5d3a33}
+
+.topo{border:0;text-align:center;position:relative;min-height:380px;display:grid;place-content:center}
+.gigante{font-size:clamp(56px,15vw,128px);color:#2f5d3a}
+.gigante span{display:inline-block;animation:balanco 2.4s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.3s)}
+.cartao{position:relative;z-index:1;margin:-28px auto;width:min(330px,90%);background:#fff;border:3px solid #2f5d3a;border-radius:30px;padding:30px 16px 14px;animation:flutua 4s ease-in-out infinite alternate}
+.miolo{position:absolute;top:-26px;left:calc(50% - 26px);font-size:36px;animation:gira 8s linear infinite}
+.rabisco{position:absolute;font:700 34px Caveat,cursive;color:#7552b8;animation:flutua 3s ease-in-out infinite alternate}
+svg.flor{width:70px;animation:gira 12s linear infinite}
+
+.dupla{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}
+.moldura{border:3px solid #2f5d3a;border-radius:24px;overflow:hidden;background:#fff}
+.moldura img{aspect-ratio:1;transition:transform .5s}
+.moldura:hover img{transform:scale(1.08)}
+.moldura div{padding:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.caixa{background:#eef6e8;border-radius:16px;padding:16px;margin-top:12px}
+#dot{width:12px;height:12px;border-radius:50%;background:#999;animation:pulsa 1.4s infinite}
+.foto{aspect-ratio:3/4;border-radius:22px;border:5px solid #fff;box-shadow:0 8px 20px #0003;animation:flutua 4s ease-in-out infinite alternate}
+.fotos{display:flex;align-items:center}
+.fotos img{width:55%}
+.fotos img+img{margin:60px 0 0 -10%;rotate:7deg;animation-delay:-2s}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-top:20px}
+.cards .caixa{margin:0;transition:transform .25s}
+.cards .caixa:hover{transform:translateY(-8px) rotate(-3deg);background:#f3e9ff}
+.cards b{display:block;color:#7552b8}
+
+.faixa{overflow:hidden;white-space:nowrap;background:#2f5d3a;color:#fff;padding:10px 0;font:700 26px Caveat,cursive}
+.faixa span{display:inline-block;animation:corre 16s linear infinite}
+footer{text-align:center;padding:36px 20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.player{position:fixed;z-index:5;bottom:12px;left:50%;translate:-50%;width:min(520px,94%);background:#fff;border:3px solid #2f5d3a;border-radius:40px;padding:10px 20px;text-align:center;font-weight:700}
+.trilho{height:5px;background:#dce8d5;border-radius:5px;margin-top:6px;position:relative}
+#abelha{position:absolute;left:0;top:-14px;translate:-50%;animation:pulsa .5s infinite}
+.cipo{position:fixed;top:0;height:100vh;width:90px;fill:none;stroke:#4f8a4a;stroke-width:6;stroke-linecap:round}
+.cipo path{stroke-dasharray:1600;animation:desenha 5s ease forwards}
+.petala{position:fixed;top:-20px;width:14px;height:18px;border-radius:80% 0;pointer-events:none;z-index:4;animation:cai linear infinite}
+.surge{opacity:0;transform:translateY(50px) scale(.94);transition:opacity .7s,transform .7s cubic-bezier(.3,1.5,.5,1)}
+.surge.ver{opacity:1;transform:none}
+
+@keyframes balanco{from{transform:rotate(-6deg)}to{transform:rotate(6deg) translateY(-8px)}}
+@keyframes flutua{to{transform:translateY(-12px)}}
+@keyframes gira{to{rotate:360deg}}
+@keyframes pulsa{50%{scale:1.3}}
+@keyframes corre{to{transform:translateX(-50%)}}
+@keyframes desenha{from{stroke-dashoffset:1600}to{stroke-dashoffset:0}}
+@keyframes cai{to{transform:translate(90px,110vh) rotate(540deg)}}
+@media(max-width:620px){.dupla{grid-template-columns:1fr}.cipo{opacity:.35}section{padding:36px 18px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.petala{display:none}}
+</style>
 </head>
 <body>
-  <script src="jardim.js"></script>
+<div class="bg-scene"></div>
+<svg class="cipo" style="left:0" viewBox="0 0 90 900" preserveAspectRatio="none"><path d="M10 0C90 150-20 300 40 450S90 750 20 900"/></svg>
+<svg class="cipo" style="right:0" viewBox="0 0 90 900" preserveAspectRatio="none"><path d="M80 0C0 180 110 330 50 500S0 760 70 900"/></svg>
 
-  <!-- ===== FUNDO ===== -->
-  <div class="bg-scene"></div>
-  <div class="wall-texture"></div>
+<main class="folha">
+  <header>
+    <b>✿ Shantel</b>
+    <a class="pill" href="#sobre">Sobre</a><a class="pill" href="#projetos">Projetos</a><a class="pill" href="#staff">Staff</a><a class="pill" href="#contato">Contato</a>
+  </header>
 
-  <div class="splatter splatter-1"></div>
-  <div class="splatter splatter-2"></div>
-  <div class="splatter splatter-3"></div>
+  <section class="topo">
+    <h1 class="gigante" data-t="SHANTEL"></h1>
+    <div class="cartao"><span class="miolo">🌸</span><h3>Design · Dev · Community</h3><p>Identidades visuais, bots e comunidades que florescem.</p></div>
+    <p class="gigante" data-t="JARDIM" aria-hidden="true"></p>
+    <svg class="flor rabisco" style="left:4%;top:45%" viewBox="-50 -50 100 100" fill="#fff" stroke="#7552b8" stroke-width="4"><g id="p"><ellipse cy="-26" rx="14" ry="22"/><ellipse cy="-26" rx="14" ry="22" transform="rotate(72)"/><ellipse cy="-26" rx="14" ry="22" transform="rotate(144)"/><ellipse cy="-26" rx="14" ry="22" transform="rotate(216)"/><ellipse cy="-26" rx="14" ry="22" transform="rotate(288)"/></g><circle r="12" fill="#f5c542"/></svg>
+    <span class="rabisco" style="right:6%;top:18%">bloom 🦋</span>
+  </section>
 
-  <div class="chain chain-1"></div>
-  <div class="chain chain-2"></div>
-
-  <div class="container">
-
-    <!-- ===== NAVBAR ===== -->
-    <nav class="navbar">
-      <span class="logo">
-        SHANTEL
-        <span class="logo-sub">✦ GACHIAKUTA</span>
-      </span>
-      <ul>
-        <li><a href="#home">Home</a></li>
-        <li><a href="#projects">Projetos</a></li>
-        <li><a href="#profile">Perfil</a></li>
-        <li><a href="#experience">Staff</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#contact">Contato</a></li>
-      </ul>
-    </nav>
-
-    <!-- ===== HOME ===== -->
-    <section id="home">
-      <div class="hero-wrapper">
-        <div class="hero">
-          <h1><span>✦</span> SHANTEL</h1>
-          <p class="subtitle">Design · Dev · <span>Community</span></p>
-          <p>
-            Crio identidades visuais, desenvolvo bots e organizo comunidades
-            para transformar servidores em ecossistemas vibrantes e funcionais.
-            <span style="color: var(--blood);">◆</span>
-          </p>
-          <a href="#projects" class="btn">Ver Projetos →</a>
-        </div>
-        <div class="hero-image">
-          <div class="hero-avatar-wrap">
-            <img
-              src="https://www.image2url.com/r2/default/images/1787348263074-d4961ac6-d5d0-4147-9469-458ec70fa1ff.jpg"
-              alt="Shantel"
-              class="hero-avatar"
-              onerror="this.src='https://via.placeholder.com/200/14100e/8b0000?text=Shantel'"
-            />
-            <span class="status-dot" id="statusDot" title="Status no Discord"></span>
-          </div>
-          <div class="discord-live-card" id="discordCard">
-            <img id="discordAvatar" class="discord-live-avatar" src="" alt="Avatar Discord" />
-            <div class="discord-live-info">
-              <span class="discord-live-name" id="discordName">carregando…</span>
-              <span class="discord-live-status" id="discordStatusText">—</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== PROJETOS ===== -->
-    <section id="projects">
-      <h2 class="section-title">✦ PROJETOS</h2>
-      <div class="project-grid">
-
-        <div class="project-card">
-          <span class="card-badge">★ Destaque</span>
-          <span class="card-rating">✦ 9.2</span>
-          <img
-            src="https://via.placeholder.com/400x200/14100e/8b0000?text=Projeto+1"
-            alt="Projeto 1"
-            class="card-image"
-            onerror="this.style.display='none'"
-          />
-          <div class="card-info">
-            <span class="card-tag">Design · UI/UX</span>
-            <h3>Identidade Visual</h3>
-            <p>Branding completo para comunidade no Discord com estilo urbano.</p>
-          </div>
-        </div>
-
-        <div class="project-card">
-          <span class="card-badge">★ Destaque</span>
-          <span class="card-rating">✦ 8.7</span>
-          <img
-            src="https://via.placeholder.com/400x200/14100e/b31b1b?text=Projeto+2"
-            alt="Projeto 2"
-            class="card-image"
-            onerror="this.style.display='none'"
-          />
-          <div class="card-info">
-            <span class="card-tag">Dev · Bot</span>
-            <h3>Bot de Moderação</h3>
-            <p>Bot completo com comandos de moderação, economia e diversão.</p>
-          </div>
-        </div>
-
-        <div class="project-card">
-          <span class="card-badge">✦ Novo</span>
-          <span class="card-rating">✦ 8.4</span>
-          <img
-            src="https://via.placeholder.com/400x200/14100e/6a5a50?text=Projeto+3"
-            alt="Projeto 3"
-            class="card-image"
-            onerror="this.style.display='none'"
-          />
-          <div class="card-info">
-            <span class="card-tag">Design · Banners</span>
-            <h3>Banners e Artes</h3>
-            <p>Criação de artes para redes sociais e eventos com estilo graffiti.</p>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ===== PERFIL ===== -->
-    <section id="profile">
-      <h2 class="section-title">✦ PERFIL</h2>
-      <div class="profile-wrapper">
-        <div class="profile-avatar-section">
-          <img
-            src="https://www.image2url.com/r2/default/images/1787348600131-957c697b-4e31-4d40-bd5e-f1b336dfbf5b.jpg"
-            alt="Shantel"
-            class="profile-avatar"
-            onerror="this.src='https://via.placeholder.com/180/14100e/8b0000?text=Shantel'"
-          />
-          <div class="profile-name">SHANTEL</div>
-          <div class="profile-handle">@shantel · criadora</div>
-
-          <div class="profile-status-grid">
-            <div class="profile-status-item">
-              <span class="emoji">🎨</span>
-              <span class="label">criando</span>
-            </div>
-            <div class="profile-status-item">
-              <span class="emoji">🎵</span>
-              <span class="label">ouvindo</span>
-            </div>
-            <div class="profile-status-item">
-              <span class="emoji">💻</span>
-              <span class="label">codando</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="profile-bio">
-          <h3>✦ SOBRE <span>MIM</span></h3>
-          <p>
-            Sou a <strong>Shantel</strong>, criadora multifacetada que une design visual,
-            desenvolvimento de bots e gestão de comunidades. Tenho 16 anos, moro em Portugal
-            e sou apaixonada por criar espaços onde as pessoas se conectam.
-          </p>
-          <p>
-            Quando não estou codando, me encontro fazendo fanarts, ouvindo música ou
-            maratonando séries. <span style="color: var(--blood);">:3</span>
-          </p>
-
-          <div class="tags">
-            <span class="tag">🎨 Design</span>
-            <span class="tag">⚙️ Dev</span>
-            <span class="tag">👑 Gestão</span>
-            <span class="tag">🤖 Bots</span>
-            <span class="tag">✦ Gachiakuta</span>
-          </div>
-
-          <div class="profile-actions">
-            <a href="#contact" class="btn-small primary">Contato →</a>
-            <a href="#projects" class="btn-small">Projetos</a>
-            <a href="#experience" class="btn-small">Staff</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== EXPERIÊNCIA ===== -->
-    <section id="experience">
-      <h2 class="section-title">✦ STAFF</h2>
-      <div class="exp-grid">
-        <div class="exp-card">
-          <h3>Turquia</h3>
-          <p class="exp-tag">Sub Líder · Mov Call</p>
-          <p>Coordenação de equipes, estrutura organizacional e organização de MoVs.</p>
-        </div>
-        <div class="exp-card">
-          <h3>Pureza</h3>
-          <p class="exp-tag">Eventos · Equipe Social</p>
-          <p>Criação de eventos, gestão de entrada de membros e manutenção do fluxo.</p>
-        </div>
-        <div class="exp-card">
-          <h3>Cidadela da Hayley</h3>
-          <p class="exp-tag">Aprendiz de Mod · Editora</p>
-          <p>Moderação, edição de conteúdos e promoção do servidor.</p>
-        </div>
-        <div class="exp-card">
-          <h3>Mazul</h3>
-          <p class="exp-tag">Sub Owner · Dev · Promotora</p>
-          <p>Administração, organização de tarefas e bot Maker.</p>
-        </div>
-        <div class="exp-card">
-          <h3>aOrdem</h3>
-          <p class="exp-tag">Mov Call / Chat · Passtime</p>
-          <p>Administração, organização de tarefas e bot Maker.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== SKILLS ===== -->
-    <section id="skills">
-      <h2 class="section-title">✦ SKILLS</h2>
-      <div class="skill-grid">
-        <div class="skill-card">
-          <span class="icon">🎨</span>
-          <h3>Design</h3>
-          <p>Figma · Photoshop · UI/UX</p>
-        </div>
-        <div class="skill-card">
-          <span class="icon">⚙️</span>
-          <h3>Dev</h3>
-          <p>Python · JS · HTML/CSS</p>
-        </div>
-        <div class="skill-card">
-          <span class="icon">🤖</span>
-          <h3>Bots</h3>
-          <p>Discord.js · Python</p>
-        </div>
-        <div class="skill-card">
-          <span class="icon">👑</span>
-          <h3>Gestão</h3>
-          <p>Liderança · Eventos</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== CONTATO ===== -->
-    <section id="contact">
-      <h2 class="section-title section-title-center">✦ CONTATO</h2>
-      <div class="contact-links">
-        <a href="mailto:equipeyezzy@outlook.com" target="_blank">✉ Email</a>
-        <a href="https://discord.com/users/1366621726611607553" target="_blank">✦ Discord</a>
-        <a href="https://instagram.com/ireiperdoar" target="_blank">✦ Instagram</a>
-      </div>
-    </section>
-
-    <!-- ===== FOOTER ===== -->
-    <div class="footer">
-      © 2026 SHANTEL · ✦ GACHIAKUTA × GRAFFITI ✦
+  <section id="sobre" class="dupla surge">
+    <div class="moldura">
+      <img src="https://www.image2url.com/r2/default/images/1787348600131-957c697b-4e31-4d40-bd5e-f1b336dfbf5b.jpg" alt="Shantel">
+      <div><span id="dot"></span><b id="nome">carregando…</b><small id="status"></small></div>
     </div>
+    <div>
+      <h2>Sobre mim</h2>
+      <div class="caixa">Sou a Shantel, uno design, bots e gestão de comunidades. Quando não estou codando, faço fanarts, ouço música e maratono séries. :3</div>
+      <div class="caixa">🎨 Figma · Photoshop · UI/UX<br>⚙️ Python · JS · HTML/CSS<br>🤖 Discord.js · Python<br>👑 Liderança · Eventos</div>
+    </div>
+  </section>
 
-  </div>
+  <section id="projetos" class="dupla surge">
+    <div class="fotos">
+      <img class="foto" src="https://www.image2url.com/r2/default/images/1787348263074-d4961ac6-d5d0-4147-9469-458ec70fa1ff.jpg" alt="">
+      <img class="foto" src="https://www.image2url.com/r2/default/images/1787348600131-957c697b-4e31-4d40-bd5e-f1b336dfbf5b.jpg" alt="">
+    </div>
+    <div>
+      <h2>Projetos</h2>
+      <div class="caixa"><b>Identidade Visual</b><br>Branding para comunidade no Discord.</div>
+      <div class="caixa"><b>Bot de Moderação</b><br>Moderação, economia e diversão.</div>
+      <div class="caixa"><b>Banners e Artes</b><br>Artes para redes sociais e eventos.</div>
+    </div>
+  </section>
 
-  <script>
-    const DISCORD_ID = '1366621726611607553';
+  <div class="faixa" aria-hidden="true"><span>✿ design ✿ bots ✿ comunidade ✿ fanarts ✿ música ✿ design ✿ bots ✿ comunidade ✿ fanarts ✿ música </span></div>
 
-    const statusLabels = {
-      online: 'Online agora',
-      idle: 'Ausente',
-      dnd: 'Não perturbe',
-      offline: 'Offline'
-    };
+  <section id="staff" class="surge">
+    <h2>Staff</h2>
+    <div class="cards">
+      <div class="caixa">🌷 <h3>Turquia</h3><b>Sub Líder · Mov Call</b>Equipes, estrutura e MoVs.</div>
+      <div class="caixa">🌼 <h3>Pureza</h3><b>Eventos · Equipe Social</b>Eventos e entrada de membros.</div>
+      <div class="caixa">🌻 <h3>Cidadela da Hayley</h3><b>Aprendiz de Mod · Editora</b>Moderação, edição e promoção.</div>
+      <div class="caixa">🌺 <h3>Mazul</h3><b>Sub Owner · Dev · Promotora</b>Administração, tarefas e bots.</div>
+      <div class="caixa">🌹 <h3>aOrdem</h3><b>Mov Call / Chat · Passtime</b>Administração, tarefas e bots.</div>
+    </div>
+  </section>
 
-    const statusColors = {
-      online: '#57d68d',
-      idle: '#faa61a',
-      dnd: '#8b0000',
-      offline: '#6a5a50'
-    };
+  <footer id="contato">
+    <a class="pill" href="mailto:equipeyezzy@outlook.com">✉ Email</a>
+    <a class="pill" href="https://discord.com/users/1366621726611607553" target="_blank">Discord</a>
+    <a class="pill" href="https://instagram.com/ireiperdoar" target="_blank">Instagram</a>
+  </footer>
+</main>
 
-    async function loadDiscordStatus() {
-      const dot = document.getElementById('statusDot');
-      const nameEl = document.getElementById('discordName');
-      const statusEl = document.getElementById('discordStatusText');
-      const avatarEl = document.getElementById('discordAvatar');
+<div class="player">🌱 Passeando pelo jardim<div class="trilho"><span id="abelha">🐝</span></div></div>
 
-      if (!DISCORD_ID || DISCORD_ID === 'SEU_ID_DISCORD_AQUI') {
-        nameEl.textContent = 'Configure seu ID';
-        statusEl.textContent = 'veja o comentário no código';
-        return;
-      }
-
-      try {
-        const res = await fetch(`https://api.lanyard.rest/v1/users/${DISCORD_ID}`);
-        const json = await res.json();
-        if (!json.success) throw new Error('Lanyard não encontrou esse ID');
-
-        const data = json.data;
-        const user = data.discord_user;
-        const status = data.discord_status || 'offline';
-
-        const avatarUrl = user.avatar
-          ? `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png?size=64`
-          : `https://cdn.discordapp.com/embed/avatars/0.png`;
-
-        avatarEl.src = avatarUrl;
-        nameEl.textContent = user.global_name || user.username;
-        statusEl.textContent = statusLabels[status] || 'Offline';
-        dot.style.background = statusColors[status] || statusColors.offline;
-      } catch (err) {
-        nameEl.textContent = 'Status indisponível';
-        statusEl.textContent = 'tente novamente mais tarde';
-      }
-    }
-
-    loadDiscordStatus();
-    setInterval(loadDiscordStatus, 60000);
-  </script>
-
+<script src="jardim.js"></script>
+<script>
+document.querySelectorAll('[data-t]').forEach(el => {
+  el.setAttribute('aria-label', el.dataset.t);
+  el.innerHTML = [...el.dataset.t].map((l, i) => `<span style="--i:${i}">${l}</span>`).join('');
+});
+const olho = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('ver')), { threshold: .1 });
+document.querySelectorAll('.surge').forEach(el => olho.observe(el));
+for (let i = 0; i < 18; i++) {
+  const p = document.createElement('i');
+  p.className = 'petala';
+  p.style.cssText = `left:${Math.random()*100}vw;background:${['#f7b7d8','#c3a6f2','#ffd6a5'][i%3]};animation-duration:${7+Math.random()*8}s;animation-delay:-${Math.random()*12}s`;
+  document.body.append(p);
+}
+addEventListener('scroll', () => {
+  document.getElementById('abelha').style.left = scrollY / (document.body.scrollHeight - innerHeight) * 100 + '%';
+});
+async function discord() {
+  const nome = document.getElementById('nome'), st = document.getElementById('status');
+  try {
+    const { success, data } = await (await fetch('https://api.lanyard.rest/v1/users/1366621726611607553')).json();
+    if (!success) throw 0;
+    nome.textContent = data.discord_user.global_name || data.discord_user.username;
+    st.textContent = { online:'Online agora', idle:'Ausente', dnd:'Não perturbe', offline:'Offline' }[data.discord_status];
+    document.getElementById('dot').style.background = { online:'#3fbf75', idle:'#faa61a', dnd:'#d9434e', offline:'#999' }[data.discord_status];
+  } catch { nome.textContent = 'Status indisponível'; }
+}
+discord(); setInterval(discord, 60000);
+</script>
 </body>
 </html>
