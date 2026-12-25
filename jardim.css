@@ -95,3 +95,40 @@ a:focus-visible,button:focus-visible{outline:3px solid #f5c542; outline-offset:3
   .section-title{font-size:22px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none !important}}
+
+/* ===== LAYOUT: CAMINHO DO JARDIM ===== */
+body{padding-bottom:90px}
+
+/* menu vira uma cerquinha flutuante no rodapé */
+.navbar{position:fixed; z-index:10; left:50%; bottom:12px; transform:translateX(-50%); width:max-content; max-width:calc(100% - 16px);
+  padding:8px 12px; flex-direction:row; justify-content:center; background:var(--papel); border:3px solid var(--madeira); border-radius:40px}
+.navbar .logo{display:none}
+.navbar ul{margin:0; justify-content:center}
+
+/* entrada centralizada */
+#home{min-height:92vh; display:flex; align-items:center; justify-content:center}
+.hero-wrapper{display:flex; flex-direction:column-reverse; text-align:center; gap:20px}
+.hero p{margin-inline:auto}
+
+/* trilha de pedras no meio */
+.container{counter-reset:parada}
+#home ~ section{width:64%; padding-top:40px}
+#home ~ section:nth-of-type(even){margin-right:auto}
+#home ~ section:nth-of-type(odd){margin-left:auto}
+#home ~ section:nth-of-type(odd) .section-title{margin-left:auto}
+#contact .section-title{margin-left:auto !important}
+.container::before{content:''; position:absolute; z-index:-1; top:88vh; bottom:120px; left:50%; width:70px; transform:translateX(-50%);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='70' height='110'%3E%3Cellipse cx='22' cy='25' rx='20' ry='14' fill='%23b9ad98'/%3E%3Cellipse cx='48' cy='80' rx='20' ry='14' fill='%23a89c87'/%3E%3C/svg%3E") repeat-y}
+
+/* o perfil empilha para caber no canteiro */
+.profile-wrapper{grid-template-columns:1fr; text-align:center}
+.profile-actions,.profile-bio .tags{justify-content:center}
+
+@media (max-width:860px){
+  #home ~ section{width:auto; margin-left:44px !important}
+  .container::before{left:0; width:34px; transform:none; background-size:34px auto}
+  .navbar{width:calc(100% - 16px); border-radius:18px}
+  .navbar ul{gap:6px}
+  .navbar ul a{font-size:11px; padding:4px 8px}
+  body{padding-bottom:130px}
+}
